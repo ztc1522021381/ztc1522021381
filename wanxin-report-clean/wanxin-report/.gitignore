@@ -1,0 +1,30 @@
+# 运行库与备份（data/raw/ 原件必须入库，不忽略）
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite*
+data/backups/
+data/exports/
+data/logs/
+# 便携运行环境（打包阶段装入）
+runtime/
+# 依赖与缓存
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+# 密钥与本地配置
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets.*
+# 日志与临时文件
+*.log
+logs/
+*.tmp
+.DS_Store
+# 注意：frontend/dist 为随包预构建产物，不忽略

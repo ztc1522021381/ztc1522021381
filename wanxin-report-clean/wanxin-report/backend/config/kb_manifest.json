@@ -1,0 +1,10 @@
+{
+  "base_dir": "data/raw/03_制度知识库",
+  "docs": [
+    {"doc_id": "KN-01", "version": "v2", "title": "生产指标口径", "status": "active", "audience": "all", "file": "KN-01_生产指标口径_v2.docx"},
+    {"doc_id": "KN-01", "version": "v1", "title": "生产指标口径", "status": "retired", "audience": "none", "file": "KN-01_生产指标口径_v1（已停用）.docx"},
+    {"doc_id": "KN-02", "version": "v1", "title": "日产填报与退回修订", "status": "active", "audience": "all", "file": "KN-02_日产填报与退回修订_v1.docx"},
+    {"doc_id": "KN-03", "version": "v1", "title": "角色权限与报表发布", "status": "active", "audience": "all", "file": "KN-03_角色权限与报表发布_v1.docx"},
+    {"doc_id": "KN-04", "version": "v1", "title": "主管审核留档规范", "status": "active", "audience": "supervisor", "file": "KN-04_主管审核留档规范_v1.docx"}
+  ]
+}

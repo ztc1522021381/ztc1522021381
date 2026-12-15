@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+/* 万新电气 · 生产运营报表：浅色、克制的玻璃质感。取值与 frontend/DESIGN.md 逐项一致 */
+@theme {
+  /* 中性色（略偏冷，配合背景柔光） */
+  --color-bg: #F1F4F8;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F5F7FA;
+  --color-line: #E3E7ED;
+  --color-line-strong: #CCD3DC;
+  --color-ink: #1A1A1A;
+  --color-ink-2: #565D66;
+  --color-ink-3: #868D96;
+
+  /* 强调色（单一） */
+  --color-accent: #005FB8;
+  --color-accent-hover: #0A6BC6;
+  --color-accent-pressed: #004C99;
+  --color-accent-soft: #EAF3FC;
+
+  /* 语义色 */
+  --color-success: #0F7B0F;
+  --color-success-soft: #DFF6DD;
+  --color-warning: #9D5D00;
+  --color-warning-soft: #FFF4CE;
+  --color-danger: #C42B1C;
+  --color-danger-soft: #FDE7E9;
+  --color-info: #005FB8;
+  --color-info-soft: #EAF3FC;
+  --color-neutral-soft: #E9EDF2;
+
+  /* 字体：仅系统字体，零外部字体 */
+  --font-sans: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --font-mono: Consolas, "Courier New", monospace;
+
+  /* 字号只有四级（根字号 16px） */
+  --text-page-title: 22px;
+  --text-page-title--line-height: 30px;
+  --text-card-title: 16px;
+  --text-card-title--line-height: 24px;
+  --text-body: 14px;
+  --text-body--line-height: 22px;
+  --text-caption: 12px;
+  --text-caption--line-height: 18px;
+
+  /* 圆角：控件 8px，卡片与弹层 14px */
+  --radius-control: 8px;
+  --radius-card: 14px;
+
+  /* 阴影：带一点冷色，轻而散 */
+  --shadow-card: 0 1px 1px rgba(16, 38, 70, .04), 0 8px 24px -12px rgba(16, 38, 70, .12);
+  --shadow-flyout: 0 2px 6px rgba(16, 38, 70, .06), 0 16px 40px -12px rgba(16, 38, 70, .24);
+
+  /* 动效：一条缓动曲线，出现类 220ms 左右 */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-fluent: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-in: pop-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-scrim: scrim-in 180ms ease-out both;
+  --animate-drawer: drawer-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-skeleton: skeleton 1.5s ease-in-out infinite;
+
+  @keyframes pop-in {
+    from { opacity: 0; transform: translateY(6px) scale(.985); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes scrim-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes drawer-in {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes skeleton {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .5; }
+  }
+}
+
+@layer base {
+  html { font-size: 16px; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 22px;
+    max-width: 100%;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* 背景柔光：两团很淡的光，固定在视口上，不随内容滚动，也不动 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(62rem 40rem at 8% -12%, rgba(206, 226, 255, .60), transparent 62%),
+      radial-gradient(48rem 34rem at 104% 4%, rgba(255, 238, 220, .50), transparent 60%),
+      radial-gradient(56rem 38rem at 60% 112%, rgba(214, 240, 236, .40), transparent 62%);
+  }
+  #root { min-height: 100vh; max-width: 100%; }
+  img, svg, video, canvas, table, pre { max-width: 100%; }
+  button { touch-action: manipulation; }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-control);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+  }
+}
+
+@layer components {
+  /* ── 材质一：玻璃。半透明、不模糊，只用在直接铺在页面背景上的卡片 ── */
+  .mat-glass {
+    background: rgba(255, 255, 255, .68);
+    border: 1px solid rgba(255, 255, 255, .92);
+    box-shadow: 0 0 0 1px rgba(16, 38, 70, .055), var(--shadow-card);
+  }
+  /* ── 材质二：毛玻璃。带模糊，只用在浮在内容上面的层：顶栏、抽屉 ── */
+  .mat-frost {
+    background: rgba(255, 255, 255, .64);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5);
+    backdrop-filter: blur(20px) saturate(1.5);
+  }
+  /* 毛玻璃的弹层版本：菜单、弹窗、提示。更实一些，保证文字清楚 */
+  .mat-frost-pop {
+    background: rgba(255, 255, 255, .88);
+    -webkit-backdrop-filter: blur(24px) saturate(1.5);
+    backdrop-filter: blur(24px) saturate(1.5);
+    border: 1px solid rgba(255, 255, 255, .9);
+    box-shadow: 0 0 0 1px rgba(16, 38, 70, .07), var(--shadow-flyout);
+  }
+  /* 两种材质不叠加：毛玻璃层里面的卡片一律退回实底 */
+  /* 毛玻璃里再弹出的层（顶栏里的账号菜单）用实底，不叠第二层模糊 */
+  .mat-frost .mat-frost-pop {
+    background: rgba(255, 255, 255, .98);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .mat-frost .mat-glass,
+  .mat-frost-pop .mat-glass {
+    background: var(--color-surface-alt);
+    border-color: var(--color-line);
+    box-shadow: none;
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .mat-frost { background: rgba(255, 255, 255, .94); }
+    .mat-frost-pop { background: #fff; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .mat-glass, .mat-frost, .mat-frost-pop {
+      background: #fff;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  /* ── 按钮：细亮边 + 按下微缩。按下快（60ms），松开慢慢回弹 ── */
+  .btn {
+    user-select: none;
+    transition: transform 180ms var(--ease-soft), background-color 140ms ease-out, border-color 140ms ease-out,
+      box-shadow 140ms ease-out, opacity 140ms ease-out;
+  }
+  .btn:active:not(:disabled) { transform: scale(.97); transition-duration: 60ms; }
+  .btn-default {
+    background: #fff;
+    color: var(--color-ink);
+    border-color: rgba(16, 38, 70, .15);
+    box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(16, 38, 70, .06);
+  }
+  .btn-default:hover:not(:disabled) { background: #F8FAFC; border-color: rgba(16, 38, 70, .24); }
+  .btn-default:active:not(:disabled) { background: #EEF1F5; box-shadow: inset 0 1px 2px rgba(16, 38, 70, .10); }
+  .btn-primary {
+    background: var(--color-accent);
+    color: #fff;
+    border-color: var(--color-accent-pressed);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), inset 0 0 0 1px rgba(255, 255, 255, .10), 0 1px 2px rgba(0, 60, 130, .26);
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--color-accent-hover); }
+  .btn-primary:active:not(:disabled) { background: var(--color-accent-pressed); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .22); }
+  .btn-danger {
+    background: var(--color-danger);
+    color: #fff;
+    border-color: #A32115;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), inset 0 0 0 1px rgba(255, 255, 255, .08), 0 1px 2px rgba(150, 30, 20, .26);
+  }
+  .btn-danger:hover:not(:disabled) { background: #CF3A2B; }
+  .btn-danger:active:not(:disabled) { background: #A82417; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .22); }
+  .btn-ghost { background: transparent; color: var(--color-ink); border-color: transparent; }
+  .btn-ghost:hover:not(:disabled) { background: rgba(16, 38, 70, .06); }
+  .btn-ghost:active:not(:disabled) { background: rgba(16, 38, 70, .10); }
+
+  /* 其他可点的块（导航项、身份卡、图标按钮）：同一套按下手感，幅度更小 */
+  .press { transition: transform 180ms var(--ease-soft), background-color 140ms ease-out, box-shadow 140ms ease-out, border-color 140ms ease-out; }
+  .press:active:not(:disabled) { transform: scale(.985); transition-duration: 60ms; }
+
+  /* 导航当前项：一小片玻璃，直接铺在页面背景上 */
+  .nav-on {
+    background: rgba(255, 255, 255, .78);
+    box-shadow: 0 0 0 1px rgba(16, 38, 70, .06), 0 1px 2px rgba(16, 38, 70, .06);
+  }
+
+  /* 输入框：聚焦时描边变强调色并带一圈淡光，不用外轮廓线 */
+  .field {
+    transition: border-color 140ms ease-out, box-shadow 140ms ease-out;
+  }
+  .field:focus, .field:focus-visible {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(0, 95, 184, .14);
+  }
+}
+
+@layer components {
+  /* 分段选择里选中的那一格 */
+  .seg-on {
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(16, 38, 70, .08), 0 1px 2px rgba(16, 38, 70, .10);
+  }
+}
